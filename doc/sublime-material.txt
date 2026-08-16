@@ -1,0 +1,106 @@
+*sublime-material.txt*   Port of Sublime Material Theme for Neovim
+
+==============================================================================
+CONTENTS                                             *sublime-material-contents*
+
+    1. Introduction ................................ |sublime-material-intro|
+    2. Installation ................................ |sublime-material-install|
+    3. Configuration ............................... |sublime-material-config|
+    4. Commands .................................... |sublime-material-commands|
+    5. Extras & Plugins ............................ |sublime-material-extras|
+
+==============================================================================
+1. INTRODUCTION                                       *sublime-material-intro*
+
+sublime-material is an exact Neovim port of Mattia Astorino's iconic Sublime
+Material Theme (Dark and Light variants), fully optimized for modern Neovim
+features including Treesitter, LSP semantic tokens, and popular plugins.
+
+==============================================================================
+2. INSTALLATION                                     *sublime-material-install*
+
+Using Neovim 0.12+ Built-in Package Manager (vim.pack): >lua
+    vim.pack.add({
+      "JarvisPrestidge/vscode-material-theme",
+    })
+
+    require("sublime-material").setup({
+      style = "dark", -- "dark" or "light"
+    })
+    vim.cmd.colorscheme("sublime-material")
+<
+
+Using Native pack Directory (site/pack/...):
+Clone directly into:
+- Linux/macOS: `~/.local/share/nvim/site/pack/plugins/start/vscode-material-theme`
+- Windows: `%LOCALAPPDATA%\nvim-data\site\pack\plugins\start\vscode-material-theme`
+
+Then in your init.lua: >lua
+    require("sublime-material").setup({ style = "dark" })
+    vim.cmd.colorscheme("sublime-material")
+<
+
+Using lazy.nvim: >lua
+    {
+      "JarvisPrestidge/vscode-material-theme",
+      lazy = false,
+      priority = 1000,
+      config = function()
+        require("sublime-material").setup({
+          style = "dark",
+          transparent = false,
+        })
+        vim.cmd("colorscheme sublime-material")
+      end,
+    }
+<
+
+Using packer.nvim: >lua
+    use {
+      "JarvisPrestidge/vscode-material-theme",
+      config = function()
+        vim.cmd("colorscheme sublime-material")
+      end
+    }
+<
+
+==============================================================================
+3. CONFIGURATION                                     *sublime-material-config*
+
+Configure the theme before calling `colorscheme`: >lua
+    require("sublime-material").setup({
+      style = "dark",        -- "dark" or "light" (defaults to dark or vim.o.background)
+      transparent = false,   -- Enable transparent background
+      term_colors = true,    -- Set terminal colors (g:terminal_color_*)
+      styles = {
+        comments = { italic = true },
+        keywords = { italic = true },
+        functions = {},
+        variables = {},
+      },
+      on_colors = function(colors) end,
+      on_highlights = function(highlights, colors) end,
+    })
+<
+
+==============================================================================
+4. COMMANDS                                         *sublime-material-commands*
+
+To switch between themes interactively: >vim
+    :colorscheme sublime-material
+    :colorscheme sublime-material-dark
+    :colorscheme sublime-material-light
+<
+
+==============================================================================
+5. EXTRAS & PLUGINS                                 *sublime-material-extras*
+
+Lualine integration: >lua
+    require("lualine").setup({
+      options = {
+        theme = "sublime-material",
+      }
+    })
+<
+
+vim:tw=78:ts=8:ft=help:norl:
